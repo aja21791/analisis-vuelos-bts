@@ -1,0 +1,139 @@
+# ============================================================
+# Proyecto: Analisis de vuelos BTS (2009-2019)
+# Archivo: .gitignore
+# ============================================================
+
+# ------------------------------------------------------------
+# Datos originales, catalogos y datos procesados
+# ------------------------------------------------------------
+
+/datos/origen/
+/datos/referencia/
+/datos/procesados/
+
+# Archivos de datos y formatos de almacenamiento
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.arrow
+*.avro
+*.orc
+
+# Archivos comprimidos
+*.zip
+*.7z
+*.rar
+*.gz
+*.tar
+
+# ------------------------------------------------------------
+# Seguridad y credenciales
+# ------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+
+.envrc
+credentials.json
+service-account*.json
+secrets.json
+secrets/
+credentials/
+credenciales/
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ------------------------------------------------------------
+# Python
+# ------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.venv/
+venv/
+env/
+.conda/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# ------------------------------------------------------------
+# Jupyter Notebook
+# ------------------------------------------------------------
+
+.ipynb_checkpoints/
+.jupyter/
+
+# ------------------------------------------------------------
+# PostgreSQL y bases de datos locales
+# ------------------------------------------------------------
+
+*.dump
+*.backup
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+
+pgdata/
+postgres_data/
+respaldos/
+backups/
+
+# ------------------------------------------------------------
+# Docker
+# ------------------------------------------------------------
+
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+
+# ------------------------------------------------------------
+# Editores y entornos de desarrollo
+# ------------------------------------------------------------
+
+.vscode/
+.idea/
+.vs/
+*.code-workspace
+
+# ------------------------------------------------------------
+# Archivos del sistema operativo
+# ------------------------------------------------------------
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------
+# Registros y archivos temporales
+# ------------------------------------------------------------
+
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+~$*
+
+logs/
+temp/
+tmp/
+.cache/
+
