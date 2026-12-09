@@ -20,6 +20,7 @@ services:
     # --------------------------------------------------------
 
     environment:
+      POSTGRES_INITDB_ARGS: "--auth-local=scram-sha-256 --auth-host=scram-sha-256"
       POSTGRES_DB: "${POSTGRES_DB:-vuelos_bts}"
       POSTGRES_USER: "${POSTGRES_USER:-bts_admin}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Debe configurar POSTGRES_PASSWORD en el archivo .env}"
@@ -37,6 +38,7 @@ services:
 
     volumes:
       - postgres_datos:/var/lib/postgresql
+      - ./configuracion/postgresql/pg_hba.conf:/etc/postgresql/bts/pg_hba.conf:ro
 
     # --------------------------------------------------------
     # Recursos computacionales
@@ -64,6 +66,8 @@ services:
       - "max_wal_size=${POSTGRES_MAX_WAL_SIZE:-2GB}"
       - "-c"
       - "max_connections=${POSTGRES_MAX_CONNECTIONS:-30}"
+      - "-c"
+      - "hba_file=/etc/postgresql/bts/pg_hba.conf"
 
     # --------------------------------------------------------
     # Verificacion del estado del servicio
