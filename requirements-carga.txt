@@ -1,0 +1,4 @@
+duckdb>=1.4,<2
+pyarrow>=17,<27
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2
