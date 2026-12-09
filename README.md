@@ -278,6 +278,10 @@ Las instrucciones para iniciar la infraestructura, configurar
 PostgreSQL y ejecutar los procesos de carga se incorporarán después
 de validar dichos componentes.
 
+Consulta la documentación técnica:
+
+[Arquitectura e instalación de la infraestructura](documentacion/arquitectura/arquitectura_infraestructura.md)
+
 ## 12. Seguridad y reproducibilidad
 
 El proyecto establece los siguientes principios:
@@ -302,7 +306,7 @@ El proyecto se encuentra en desarrollo.
 | Selección de variables | Definida |
 | Diseño del modelo dimensional | Disponible |
 | Repositorio y estructura inicial | En configuración |
-| Infraestructura Docker | Pendiente de implementación |
+| Infraestructura Docker | Implementada y validada localmente |
 | Configuración de PostgreSQL | Pendiente de implementación |
 | Dataset definitivo | Pendiente de confirmación |
 | Implementación y carga dimensional | Pendiente |
