@@ -1,0 +1,99 @@
+# ============================================================
+# Proyecto: Analisis de vuelos BTS (2009-2019)
+# Infraestructura de datos
+# ============================================================
+
+name: analisis-vuelos-bts
+
+services:
+
+  postgres:
+
+    image: postgres:18.7-trixie
+
+    container_name: bts-postgres
+
+    restart: unless-stopped
+
+    # --------------------------------------------------------
+    # Configuracion de la base de datos
+    # --------------------------------------------------------
+
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-vuelos_bts}"
+      POSTGRES_USER: "${POSTGRES_USER:-bts_admin}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Debe configurar POSTGRES_PASSWORD en el archivo .env}"
+
+    # --------------------------------------------------------
+    # Conectividad local
+    # --------------------------------------------------------
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+    # --------------------------------------------------------
+    # Almacenamiento persistente
+    # --------------------------------------------------------
+
+    volumes:
+      - postgres_datos:/var/lib/postgresql
+
+    # --------------------------------------------------------
+    # Recursos computacionales
+    # --------------------------------------------------------
+
+    cpus: "${POSTGRES_CPUS:-2.0}"
+    mem_limit: "${POSTGRES_MEM_LIMIT:-2g}"
+    shm_size: "${POSTGRES_SHM_SIZE:-256m}"
+
+    # --------------------------------------------------------
+    # Parametros de PostgreSQL
+    # --------------------------------------------------------
+
+    command:
+      - postgres
+      - "-c"
+      - "shared_buffers=${POSTGRES_SHARED_BUFFERS:-512MB}"
+      - "-c"
+      - "effective_cache_size=${POSTGRES_EFFECTIVE_CACHE_SIZE:-1GB}"
+      - "-c"
+      - "work_mem=${POSTGRES_WORK_MEM:-8MB}"
+      - "-c"
+      - "maintenance_work_mem=${POSTGRES_MAINTENANCE_WORK_MEM:-128MB}"
+      - "-c"
+      - "max_wal_size=${POSTGRES_MAX_WAL_SIZE:-2GB}"
+      - "-c"
+      - "max_connections=${POSTGRES_MAX_CONNECTIONS:-30}"
+
+    # --------------------------------------------------------
+    # Verificacion del estado del servicio
+    # --------------------------------------------------------
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'pg_isready -h 127.0.0.1 -p 5432 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    # --------------------------------------------------------
+    # Gestion de registros
+    # --------------------------------------------------------
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    stop_grace_period: 60s
+
+# ============================================================
+# Volumen persistente
+# ============================================================
+
+volumes:
+  postgres_datos:
+    driver: local
