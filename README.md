@@ -307,11 +307,11 @@ El proyecto se encuentra en desarrollo.
 | Diseño del modelo dimensional | Disponible |
 | Repositorio y estructura inicial | En configuración |
 | Infraestructura Docker | Implementada y validada localmente |
-| Configuración de PostgreSQL | Pendiente de implementación |
-| Dataset definitivo | Pendiente de confirmación |
-| Implementación y carga dimensional | Pendiente |
-| Validación de integridad | Pendiente |
-| Fuente analítica para Looker Studio | Pendiente |
+| Configuración de PostgreSQL | Completado |
+| Dataset definitivo | Completado |
+| Implementación y carga dimensional | Completado |
+| Validación de integridad | Completado |
+| Fuente analítica para Looker Studio | Completado |
 
 Esta sección se actualizará conforme se completen y validen
 los componentes del proyecto.
