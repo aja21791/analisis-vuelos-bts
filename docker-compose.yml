@@ -9,7 +9,8 @@ services:
 
   postgres:
 
-    image: postgres:18.7-trixie
+    image: 4janel/bts-postgres:2016
+    platform: linux/amd64
 
     container_name: bts-postgres
 
@@ -76,11 +77,17 @@ services:
     healthcheck:
       test:
         - CMD-SHELL
-        - 'pg_isready -h 127.0.0.1 -p 5432 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"'
+        - >-
+          PGPASSWORD="$$POSTGRES_PASSWORD" psql -X -w -h 127.0.0.1
+          -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -Atqc
+          "SELECT to_regclass('public.fact_vuelo') IS NOT NULL AND
+          (SELECT count(*) FROM pg_matviews WHERE schemaname='public' AND
+          matviewname IN ('mv_bi_indicadores','mv_bi_retrasos','mv_bi_patrones')
+          AND ispopulated)=3" | grep -qx t
       interval: 10s
       timeout: 5s
-      retries: 5
-      start_period: 30s
+      retries: 60
+      start_period: 10m
 
     # --------------------------------------------------------
     # Gestion de registros
