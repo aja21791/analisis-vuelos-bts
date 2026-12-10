@@ -31,7 +31,6 @@ Git, Docker Desktop con backend Linux/WSL2 (Windows), Docker Compose, Python/Min
 ```powershell
 git clone https://github.com/aja21791/analisis-vuelos-bts.git
 Set-Location analisis-vuelos-bts
-conda activate data-science
 python -m pip install -r requirements-carga.txt
 python --version
 python -m pip show duckdb pyarrow psycopg python-dotenv
