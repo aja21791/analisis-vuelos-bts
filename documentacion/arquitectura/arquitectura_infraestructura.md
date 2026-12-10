@@ -87,21 +87,7 @@ La base de datos se organizará mediante tres esquemas:
 Estos esquemas corresponden al diseño previsto y todavía no
 han sido implementados.
 
-## 6. Recursos del entorno de validación
-
-| Recurso | Capacidad identificada |
-|---|---|
-| Procesador | Intel Core Ultra 7 255HX |
-| Procesadores lógicos | 20 |
-| Memoria física reconocida | 31.43 GiB |
-| Memoria visible para Docker | 15.34 GiB |
-| Almacenamiento libre en Windows | 709.90 GiB |
-| Almacenamiento virtual libre en Docker | 951 GiB |
-
-La capacidad virtual de Docker no sustituye la disponibilidad
-real de almacenamiento físico.
-
-## 7. Configuración de recursos
+## 6. Configuración de recursos
 
 Los recursos se parametrizan mediante el archivo .env,
 permitiendo adaptar la infraestructura a cada computadora.
@@ -125,9 +111,9 @@ efectivamente disponibles en Docker.
 entorno inicial. Los demás perfiles todavía no han sido
 evaluados mediante cargas reales.
 
-## 8. Instalación y ejecución
+## 7. Instalación y ejecución
 
-### 8.1. Requisitos
+### 7.1. Requisitos
 
 - Git.
 - Docker con soporte para contenedores Linux.
@@ -135,14 +121,14 @@ evaluados mediante cargas reales.
 - Espacio de almacenamiento suficiente.
 - Puerto TCP disponible para PostgreSQL.
 
-### 8.2. Clonar el repositorio
+### 7.2. Clonar el repositorio
 
 ```bash
 git clone https://github.com/aja21791/analisis-vuelos-bts.git
 cd analisis-vuelos-bts
 ```
 
-### 8.3. Crear la configuración local
+### 7.3. Crear la configuración local
 
 En Windows, mediante PowerShell:
 
@@ -163,25 +149,25 @@ independiente y ajustar los recursos disponibles.
 
 No compartir ni versionar el archivo .env.
 
-### 8.4. Validar la configuración
+### 7.4. Validar la configuración
 
 ```bash
 docker compose config --quiet
 ```
 
-### 8.5. Descargar la imagen
+### 7.5. Descargar la imagen
 
 ```bash
 docker compose pull postgres
 ```
 
-### 8.6. Iniciar la infraestructura
+### 7.6. Iniciar la infraestructura
 
 ```bash
 docker compose up -d --wait --wait-timeout 120
 ```
 
-### 8.7. Verificar el funcionamiento
+### 7.7. Verificar el funcionamiento
 
 ```bash
 docker compose ps
@@ -189,7 +175,7 @@ docker compose ps
 
 El servicio deberá alcanzar el estado healthy.
 
-## 9. Conexión a PostgreSQL
+## 8. Conexión a PostgreSQL
 
 | Parámetro | Valor predeterminado |
 |---|---|
@@ -220,7 +206,7 @@ Para salir del cliente:
 \q
 ```
 
-## 10. Operaciones habituales
+## 9. Operaciones habituales
 
 | Operación | Comando |
 |---|---|
@@ -238,7 +224,7 @@ No ejecutar docker compose down -v durante la operación habitual,
 puesto que elimina los volúmenes administrados por el proyecto
 y puede provocar la pérdida de los datos almacenados.
 
-## 11. Persistencia de almacenamiento
+## 10. Persistencia de almacenamiento
 
 El volumen postgres_datos mantiene la información de PostgreSQL
 independientemente del ciclo de vida del contenedor.
@@ -253,7 +239,7 @@ del registro y de su contenido.
 El volumen persistente no constituye un respaldo de la base
 de datos.
 
-## 12. Resultados de validación
+## 11. Resultados de validación
 
 Fecha de ejecución: 9 de diciembre de 2026.
 
@@ -300,7 +286,7 @@ Digest reportado:
 | Hash inicial | 8cf9c70c8ffd017c7ff499108c76c7a6 |
 | Hash final | 8cf9c70c8ffd017c7ff499108c76c7a6 |
 
-## 13. Seguridad
+## 12. Seguridad
 
 - Publicación del puerto restringida a localhost.
 - Contraseñas independientes por integrante.
@@ -316,7 +302,7 @@ durante la configuración de seguridad del motor.
 La infraestructura actual está destinada a desarrollo local
 y no constituye un despliegue de producción.
 
-## 14. Portabilidad y distribución de datos
+## 13. Portabilidad y distribución de datos
 
 Docker Compose permite reproducir el entorno tecnológico en
 distintos equipos, ajustando los recursos mediante .env.
@@ -329,18 +315,7 @@ Para reproducir el modelo completo, cada integrante deberá
 ejecutar los scripts de implementación y carga o restaurar
 un respaldo compatible proporcionado por el equipo.
 
-## 15. Actividades pendientes
-
-- Configuración específica y seguridad de PostgreSQL.
-- Creación de esquemas y roles.
-- Implementación del modelo dimensional.
-- Carga del dataset definitivo.
-- Validación de integridad y rendimiento.
-- Configuración de fuentes analíticas.
-- Integración con Looker Studio.
-- Estrategia de respaldo y mantenimiento.
-
-## 16. Referencias
+## 14. Referencias
 
 - Docker Compose:
   https://docs.docker.com/compose/
